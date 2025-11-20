@@ -1,0 +1,71 @@
+import java.util.*;
+
+class ChatBot {
+
+    private Map<String, String> faq = new HashMap<>();
+
+    public ChatBot() {
+        // Training FAQs
+        faq.put("hello", "Hello! How can I help you today?");
+        faq.put("hi", "Hi there! What would you like to know?");
+        faq.put("course", "We offer Java, Python, AI, ML and Web Development courses.");
+        faq.put("java", "Java is a high-level, object-oriented programming language.");
+        faq.put("fees", "Our course fees start from ₹5000 depending on the program.");
+        faq.put("contact", "You can contact us at support@example.com");
+        faq.put("bye", "Goodbye! Have a great day!");
+    }
+
+    public String getResponse(String userInput) {
+        userInput = userInput.toLowerCase();
+
+        // Exact Match
+        if (faq.containsKey(userInput)) {
+            return faq.get(userInput);
+        }
+
+        // NLP Keyword Matching
+        if (userInput.contains("hello") || userInput.contains("hi")) {
+            return faq.get("hello");
+        }
+        if (userInput.contains("course")) {
+            return faq.get("course");
+        }
+        if (userInput.contains("java")) {
+            return faq.get("java");
+        }
+        if (userInput.contains("fee")) {
+            return faq.get("fees");
+        }
+        if (userInput.contains("contact")) {
+            return faq.get("contact");
+        }
+        if (userInput.contains("bye")) {
+            return faq.get("bye");
+        }
+
+        // No match found → Machine Learning style fallback
+        return "I'm not trained for that question. Could you rephrase it?";
+    }
+}
+
+public class ChatBotApp {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        ChatBot bot = new ChatBot();
+
+        System.out.println("🤖 AI CHATBOT READY! (Type 'bye' to exit)");
+
+        while (true) {
+            System.out.print("\nYou: ");
+            String input = sc.nextLine();
+
+            if (input.equalsIgnoreCase("bye")) {
+                System.out.println("Bot: " + bot.getResponse(input));
+                break;
+            }
+
+            String response = bot.getResponse(input);
+            System.out.println("Bot: " + response);
+        }
+    }
+}
